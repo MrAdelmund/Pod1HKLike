@@ -16,7 +16,7 @@ TagManager:
   - Player
   - Wall
   - grappleable
-  - 
+  - proj
   - 
   - 
   - 
@@ -42,6 +42,12 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: projectile
+    uniqueID: 1534714561
+    locked: 0
+  - name: boss
+    uniqueID: 2455933311
     locked: 0
   m_RenderingLayers:
   - Default
