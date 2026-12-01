@@ -3,19 +3,10 @@ using UnityEngine.SceneManagement;
 
 public class level1loader : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void RetryLastLevel()
     {
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
-    public void LoadLevel1()
-    {
-        SceneManager.LoadScene("city1");
+        // Gets the last saved scene name, or defaults to "city1" if nothing was saved
+        string lastScene = PlayerPrefs.GetString("LastLevel", "city1");
+        SceneManager.LoadScene(lastScene);
     }
 }
