@@ -1,36 +1,46 @@
-
 using UnityEngine;
 
-public class SplitProjectile : MonoBehaviour
+public class SplittingProjectile : MonoBehaviour
 {
-    public float speed = 6f;
+    [Header("Movement")]
+    public float speed = 7f;
+
+    [Header("Split Settings")]
+    public GameObject smallProjectilePrefab;
     public float timeBeforeSplit = 0.8f;
-    public float spreadAngle = 25f; // Angle between the 3 projectiles
-    public GameObject subProjectilePrefab;
+    public float spreadAngle = 25f; // Angle difference for the top and bottom split shots
+
+    private float timer;
 
     void Start()
     {
-        // Trigger the split after a set time
-        Invoke(nameof(Split), timeBeforeSplit);
+        timer = timeBeforeSplit;
     }
 
     void Update()
     {
-        // Move forward along its local right axis
+        // Move forward along the projectile's local right (+X) axis
         transform.Translate(Vector2.right * speed * Time.deltaTime);
+
+        timer -= Time.deltaTime;
+        if (timer <= 0f)
+        {
+            Split();
+        }
     }
 
     void Split()
     {
-        // Angles for the 3-way spread: Center (0), Left (+spread), Right (-spread)
-        float[] angleOffsets = { 0f, spreadAngle, -spreadAngle };
-
-        foreach (float offset in angleOffsets)
+        if (smallProjectilePrefab != null)
         {
-            Quaternion newRotation = transform.rotation * Quaternion.Euler(0, 0, offset);
-            Instantiate(subProjectilePrefab, transform.position, newRotation);
+            float baseAngle = transform.eulerAngles.z;
+
+            // Spawn 3 projectiles: straight, angled up, and angled down
+            Instantiate(smallProjectilePrefab, transform.position, Quaternion.Euler(0f, 0f, baseAngle));
+            Instantiate(smallProjectilePrefab, transform.position, Quaternion.Euler(0f, 0f, baseAngle + spreadAngle));
+            Instantiate(smallProjectilePrefab, transform.position, Quaternion.Euler(0f, 0f, baseAngle - spreadAngle));
         }
 
         Destroy(gameObject);
     }
-}
+} 

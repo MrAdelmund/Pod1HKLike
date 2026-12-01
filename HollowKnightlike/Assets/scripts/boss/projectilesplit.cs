@@ -1,26 +1,17 @@
 using UnityEngine;
 
-public class SubProjectile : MonoBehaviour
+public class SimpleProjectile : MonoBehaviour
 {
-    public float speed = 8f;
+    public float speed = 9f;
     public float lifetime = 3f;
 
     void Start()
     {
-        Destroy(gameObject, lifetime); // Clean up after 3 seconds
+        Destroy(gameObject, lifetime);
     }
 
     void Update()
     {
         transform.Translate(Vector2.right * speed * Time.deltaTime);
-    }
-
-    void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Player"))
-        {
-            // Add your player damage logic here
-            Destroy(gameObject);
-        }
     }
 }

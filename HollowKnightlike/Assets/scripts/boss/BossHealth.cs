@@ -15,12 +15,14 @@ public class BossHealth : MonoBehaviour
 
     private Animator anim;
     private BossController controller;
+    private BossDeath bossDeath;
 
     void Start()
     {
         currentHealth = maxHealth;
         anim = GetComponent<Animator>();
         controller = GetComponent<BossController>();
+        bossDeath = GetComponent<BossDeath>();
 
         if (healthSlider != null)
         {
@@ -38,7 +40,8 @@ public class BossHealth : MonoBehaviour
         if (healthSlider != null)
             healthSlider.value = currentHealth;
 
-        anim.SetTrigger("Hurt");
+        if (anim != null)
+            anim.SetTrigger("Hurt");
 
         // Check for Phase 2 (Enrage)
         if (currentHealth <= enrageThreshold && !isEnraged)
@@ -53,14 +56,28 @@ public class BossHealth : MonoBehaviour
     void EnrageBoss()
     {
         isEnraged = true;
-        anim.SetBool("IsEnraged", true);
+
+        if (anim != null)
+            anim.SetBool("IsEnraged", true);
 
         // Make the boss faster/more aggressive for Phase 2
-        controller.moveSpeed *= 1.5f;
+        if (controller != null)
+            controller.moveSpeed *= 1.5f;
     }
 
     void Die()
     {
-        controller.HandleDeath();
+        // Hide the boss health bar UI when defeated (optional)
+        if (healthSlider != null)
+            healthSlider.gameObject.SetActive(false);
+
+        if (bossDeath != null)
+        {
+            bossDeath.TriggerDeath();
+        }
+        else if (controller != null)
+        {
+            controller.HandleDeath();
+        }
     }
 }
