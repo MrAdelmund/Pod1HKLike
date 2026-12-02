@@ -144,7 +144,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SplittingProjectile
   speed: 10
   smallProjectilePrefab: {fileID: 3889923253875207128, guid: de6745b0b9fb14b40973bc7eea28d5d9, type: 3}
-  timeBeforeSplit: 1
+  timeBeforeSplit: 0.5
   spreadAngle: 10
 --- !u!114 &9034590560590516960
 MonoBehaviour:

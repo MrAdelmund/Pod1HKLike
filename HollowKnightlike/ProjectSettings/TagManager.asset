@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Enemy
   - HealthPack
+  - boss
   layers:
   - Default
   - TransparentFX

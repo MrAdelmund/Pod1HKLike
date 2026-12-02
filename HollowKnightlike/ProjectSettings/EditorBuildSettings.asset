@@ -18,6 +18,9 @@ EditorBuildSettings:
     path: Assets/Scenes/DEATH.unity
     guid: 6a2844eaaa06fd74faaa419d9d8d54f4
   - enabled: 1
+    path: Assets/Scenes/Victory.unity
+    guid: 20d5c0b477fc7a242bdf39a5eac8f535
+  - enabled: 1
     path: Assets/Scenes/Main Menu.unity
     guid: 654c303af08eb7d49a11b113361ffaf5
   m_configObjects:
