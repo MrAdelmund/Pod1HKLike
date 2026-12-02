@@ -1306,7 +1306,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1139014091}
         m_TargetAssemblyTypeName: level1loader, Assembly-CSharp
-        m_MethodName: LoadLevel1
+        m_MethodName: RetryLastLevel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

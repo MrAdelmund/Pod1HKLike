@@ -172,6 +172,7 @@ public class PlayerHealth : MonoBehaviour
     void Die()
     {
         Debug.Log("You died!");
+        PlayerPrefs.SetInt("LastLevel", SceneManager.GetActiveScene().buildIndex);
         SceneManager.LoadScene("DEATH");
     }
 }
